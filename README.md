@@ -1,21 +1,73 @@
-# Hi, I'm Rayavarapu Manohar 👋
+<div align="center">
 
-### AI/ML Engineer · Multi-Agent Systems · LLM Orchestration · Voice AI
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&duration=2800&pause=700&color=22D3EE&center=true&vCenter=true&width=760&lines=Hi%2C+I'm+Rayavarapu+Manohar+%F0%9F%91%8B;Spawning+agent%3A+manohar.v2+%E2%9C%93;Orchestrating+A2A+%2B+MCP+agent+fleets;Voice+agents+that+answer+the+phone;Guarding+every+tool+call+with+Tool-gate" alt="Typing intro" />
 
-**Pixel Agents · Claude Code** — A recording of agents exploring my public repositories, not live activity.
+**AI/ML Engineer · Multi-Agent Systems · LLM Orchestration · Voice AI**
+
+[![Ask my agent](https://img.shields.io/badge/🤖_Ask_my_AI_agent-open_an_issue-8A2BE2?style=for-the-badge)](https://github.com/Manohar8142/Manohar8142/issues/new?title=ask%3A+What+has+Manohar+built+with+voice+AI%3F)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-rayavarapu--manohar-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rayavarapu-manohar/)
+[![Email](https://img.shields.io/badge/Hire_me-Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rayavarapumanohar2002@gmail.com)
+![Profile views](https://komarev.com/ghpvc/?username=Manohar8142&style=for-the-badge&color=22D3EE&label=agents+visited)
+
+</div>
+
+**Pixel Agents · Claude Code** — a recording of agents exploring my public repositories, not live activity.
 
 ![Pixel Agents recording: agents moving in an office](https://raw.githubusercontent.com/Manohar8142/Manohar8142/main/pixel-agents-profile.gif)
 [Watch the full recording](pixel-agents-personal.mp4) · [Pixel Agents](https://pixel-agents.com/)
 
-**Explore my projects:** [Voice Booking Agent](https://github.com/Manohar8142/voice-booking-agent) · [A2A MCP Travel Agents](https://github.com/Manohar8142/a2a-mcp-travel-agents) · [Agentic Finance RAG](https://github.com/Manohar8142/agentic-finance-rag)
-
-
 I design and ship production agentic AI systems. For 2+ years I've worked across travel, fintech and healthcare: multi-agent platforms on **Google ADK, LangChain and LangGraph**, agent-to-agent collaboration over the **A2A protocol**, tool integration through **MCP servers**, real-time **voice agents with ElevenLabs and Twilio**, and **Agentic RAG** pipelines that turn financial documents into answers and charts.
 
 - 🧭 **Now:** AI/ML Engineer (Multi-Agent & Voice AI) at Mondee Inc. (now Tabhi), building an end-to-end AI travel assistant for search, booking, changes and the full trip lifecycle
-- 🔊 Real-time telephony agents with streaming TTS and human-handoff for high-risk actions
+- 🔊 Real-time telephony agents with streaming TTS and human handoff for high-risk actions
+- 🛡️ Agent security: runtime authorization for every tool call ([Tool-gate](https://github.com/Manohar8142/Tool-gate), [OWASP ACS Guardian](https://github.com/Manohar8142/acs-guardian-toolgate))
 - 📄 IEEE-published author in deep learning for medical imaging (AIMLA 2024)
-- 🎓 B.Tech in Artificial Intelligence and Data Science, KITS Coimbatore
+
+---
+
+## 🤖 Talk to my agent
+
+This profile runs a real AI agent. **[Open an issue titled `ask: <your question>`](https://github.com/Manohar8142/Manohar8142/issues/new?title=ask%3A+)** and `manohar.agent` (GitHub Actions + GitHub Models) plans, searches my knowledge base and replies in under a minute, with its full trace.
+
+```text
+visitor ──issue──▶ GitHub Actions ──▶ manohar.agent ──▶ plan ▸ search_kb() ▸ compose
+                                            │
+                                            └──▶ comment + close issue + update this README
+```
+
+**Recent questions**
+
+<!--ASK:START-->
+| # | Question | manohar.agent says |
+|---|---|---|
+| – | Be the first to ask | I'm listening |
+<!--ASK:END-->
+
+## 🧠 Agent log
+
+<!--LOG:START-->
+- 🛰️ Building multi-agent travel and voice systems with A2A and MCP
+- 🛡️ Hardening agent tool calls with Tool-gate policies
+- 📈 Shipping ML models and take-homes with rolling-origin validation
+
+<sub>✍️ Written daily by an agent from my public commits</sub>
+<!--LOG:END-->
+
+---
+
+## 🕸️ How I architect agents
+
+```mermaid
+flowchart LR
+    U([User · phone / chat]) --> V[Voice layer<br/>Twilio · LiveKit · STT/TTS]
+    V --> O{Orchestrator<br/>Google ADK · LangGraph}
+    O -- A2A --> F[Flight agent]
+    O -- A2A --> H[Hotel agent]
+    O -- A2A --> R[RAG agent]
+    F & H & R --> G[[Tool-gate<br/>allow · deny · ask]]
+    G -- MCP --> T[(Tools & APIs)]
+    G -. risky action .-> P([Human handoff])
+```
 
 ---
 
@@ -63,16 +115,35 @@ I design and ship production agentic AI systems. For 2+ years I've worked across
 
 ---
 
-## 🚀 Featured projects
+## 🚀 Featured agents
 
-| Project | What it is | Stack |
+| Agent | Mission | Stack |
 |---|---|---|
-| [**voice-booking-agent**](https://github.com/Manohar8142/voice-booking-agent) | A phone receptionist you can call: Twilio voice webhooks and Media Streams, ElevenLabs streaming TTS, an LLM agent with `search_availability` / `create_booking` / `cancel_booking` tools, and human-handoff for risky actions. Runs offline in mock mode. | FastAPI · Twilio · ElevenLabs · tool calling |
-| [**a2a-mcp-travel-agents**](https://github.com/Manohar8142/a2a-mcp-travel-agents) | Multi-agent travel assistant: an orchestrator discovers flight, hotel and booking agents by their A2A agent cards and delegates tasks; every tool call goes through an MCP server (FastMCP). Pluggable Gemini / Groq / OpenAI. | A2A · MCP · FastAPI · Pydantic |
-| [**agentic-finance-rag**](https://github.com/Manohar8142/agentic-finance-rag) | Agentic RAG over financial documents: a LangGraph planner routes questions to retrieval (FAISS + re-ranking), an exact financial calculator and Plotly charts, with a Streamlit UI and a synthetic sample dataset. | LangGraph · FAISS · Plotly · Streamlit |
-| [**Tool-gate**](https://github.com/Manohar8142/Tool-gate) | Runtime per-action authorization for AI agent tool calls: deny / allow / ask policies with session taint tracking. Works with Claude Code, MCP and any agent framework. | Python · MCP · policy engine |
+| 🟢 [**Tool-gate**](https://github.com/Manohar8142/Tool-gate) | Runtime per-action authorization for AI agent tool calls: deny / allow / ask policies with session taint tracking. Works with Claude Code, MCP and any framework. | Python · MCP · policy engine |
+| 🟢 [**a2a-mcp-travel-agents**](https://github.com/Manohar8142/a2a-mcp-travel-agents) | An orchestrator discovers flight, hotel and booking agents by their A2A agent cards and delegates; every tool call goes through an MCP server. | A2A · MCP · FastAPI |
+| 🟢 [**voice-booking-agent**](https://github.com/Manohar8142/voice-booking-agent) | A phone receptionist you can call: Twilio Media Streams, ElevenLabs streaming TTS, LLM tool calls to book and cancel, human handoff. | FastAPI · Twilio · ElevenLabs |
+| 🟢 [**agentic-finance-rag**](https://github.com/Manohar8142/agentic-finance-rag) | LangGraph planner routes questions to hybrid retrieval, an exact calculator and Plotly charts. Numbers come from tools, never the LLM. | LangGraph · FAISS · Streamlit |
+| 🟢 [**acs-guardian-toolgate**](https://github.com/Manohar8142/acs-guardian-toolgate) | Guardian for the OWASP Agent Control Standard: signed JSON-RPC, replay rejection, SHA-256 audit chain. | JSON-RPC · HMAC · Tool-gate |
+| 🟡 [**jarvis-pa**](https://github.com/Manohar8142/jarvis-pa) | Personal voice assistant: morning brief calls, talk-back reminders, call screening, WhatsApp research. | Pipecat · Deepgram · Groq |
 
-**Also here:** [RAG](https://github.com/Manohar8142/RAG) (10 RAG patterns, from basic to Graph RAG and CAG, with a step-tracing frontend) · [Tasks](https://github.com/Manohar8142/Tasks) (SWE-agent task suite with sandboxed, execution-based reward and a release gate)
+**Also here:** [RAG Academy](https://github.com/Manohar8142/RAG) (10 RAG patterns, [live demo](https://rag-pied-rho.vercel.app)) · [Tasks](https://github.com/Manohar8142/Tasks) (SWE-agent task suite with execution-based reward) · [Freight rate prediction](https://github.com/Manohar8142/spotter-freight-rate-prediction)
+
+---
+
+## 📊 Activity
+
+<div align="center">
+
+<img src="profile-3d-contrib/profile-night-rainbow.svg" alt="3D contribution skyline" width="100%" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Manohar8142/Manohar8142/output/github-snake-dark.svg" />
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/Manohar8142/Manohar8142/output/github-snake.svg" />
+</picture>
+
+<img src="https://streak-stats.demolab.com?user=Manohar8142&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+
+</div>
 
 ---
 
