@@ -40,7 +40,7 @@ visitor ──issue──▶ GitHub Actions ──▶ manohar.agent ──▶ pl
 <!--ASK:START-->
 | # | Question | manohar.agent says |
 |---|---|---|
-| – | Be the first to ask | I'm listening |
+| [#7](https://github.com/Manohar8142/Manohar8142/issues/7) | What has Manohar built with voice AI? | Model offline, email Manohar |
 <!--ASK:END-->
 
 ## 🧠 Agent log
