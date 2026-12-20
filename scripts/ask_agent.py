@@ -35,16 +35,25 @@ system = (
     "\"answer\": \"a friendly answer under 120 words, markdown links allowed\", \"short\": \"one-line answer under 90 chars\"}.\n\n"
     "KNOWLEDGE BASE:\n" + kb)
 
-body = {"model": MODEL, "temperature": 0.3, "response_format": {"type": "json_object"},
+body = {"model": MODEL, "temperature": 0.3,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": question}]}
 try:
     req = urllib.request.Request("https://models.github.ai/inference/chat/completions",
         data=json.dumps(body).encode(), method="POST",
         headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
-        out = json.loads(json.loads(r.read())["choices"][0]["message"]["content"])
+        raw = r.read().decode()
+    content = json.loads(raw)["choices"][0]["message"]["content"] or ""
+    m = re.search(r"\{.*\}", content, re.S)
+    try:
+        out = json.loads(m.group(0)) if m else None
+    except ValueError:
+        out = None
+    if not out:
+        out = {"plan": ["read question", "search knowledge base"], "tools": ["knowledge.md"],
+               "answer": content.strip()[:900], "short": content.strip().split("\n")[0][:90]}
 except Exception as e:  # keep the bot polite even if the model is down
-    print("model error:", e)
+    print("model error:", repr(e), getattr(e, "read", lambda: b"")()[:500])
     out = {"plan": ["read question", "model unavailable"], "tools": [],
            "answer": "My brain is offline for a moment. Email Manohar at rayavarapumanohar2002@gmail.com and he'll reply himself.",
            "short": "Model offline, email Manohar"}
