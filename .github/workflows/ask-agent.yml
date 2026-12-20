@@ -5,7 +5,6 @@ on:
 permissions:
   contents: write
   issues: write
-  models: read
 jobs:
   answer:
     if: startsWith(github.event.issue.title, 'ask:') || startsWith(github.event.issue.title, 'Ask:') || startsWith(github.event.issue.title, 'ASK:')
@@ -17,6 +16,7 @@ jobs:
       - run: python scripts/ask_agent.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       - name: Commit README
         run: |
           git config user.name "manohar-agent[bot]"

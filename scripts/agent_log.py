@@ -1,9 +1,10 @@
-"""Daily 'Agent log': summarizes Manohar's recent public GitHub activity with GitHub Models."""
+"""Daily 'Agent log': summarizes Manohar's recent public GitHub activity with Groq."""
 import json, os, re, urllib.request, datetime
 
 TOKEN = os.environ["GITHUB_TOKEN"]
 USER = os.environ.get("GH_USER", "Manohar8142")
-MODEL = os.environ.get("MODEL", "openai/gpt-4.1-mini")
+MODEL = os.environ.get("MODEL", "llama-3.3-70b-versatile")
+GROQ = os.environ.get("GROQ_API_KEY", "")
 
 def get(url):
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json"})
@@ -28,9 +29,9 @@ prompt = ("Write Manohar's 'agent log' for his GitHub profile from this public a
           "concrete (name the repo), no hype, no made-up facts. If activity is thin, say what he's focusing on "
           "(agentic AI, voice agents, agent security) without inventing commits.\n\n" + activity)
 try:
-    req = urllib.request.Request("https://models.github.ai/inference/chat/completions", method="POST",
+    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", method="POST",
         data=json.dumps({"model": MODEL, "temperature": 0.4, "messages": [{"role": "user", "content": prompt}]}).encode(),
-        headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
+        headers={"Authorization": f"Bearer {GROQ}", "Content-Type": "application/json", "User-Agent": "manohar-agent"})
     with urllib.request.urlopen(req, timeout=60) as r:
         log = json.loads(r.read())["choices"][0]["message"]["content"].strip()
 except Exception as e:
