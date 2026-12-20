@@ -27,7 +27,7 @@ I design and ship production agentic AI systems. For 2+ years I've worked across
 
 ## 🤖 Talk to my agent
 
-This profile runs a real AI agent. **[Open an issue titled `ask: <your question>`](https://github.com/Manohar8142/Manohar8142/issues/new?title=ask%3A+)** and `manohar.agent` (GitHub Actions + GitHub Models) plans, searches my knowledge base and replies in under a minute, with its full trace.
+This profile runs a real AI agent. **[Open an issue titled `ask: <your question>`](https://github.com/Manohar8142/Manohar8142/issues/new?title=ask%3A+)** and `manohar.agent` (GitHub Actions + Llama 3.3 on Groq) plans, searches my knowledge base and replies in under a minute, with its full trace.
 
 ```text
 visitor ──issue──▶ GitHub Actions ──▶ manohar.agent ──▶ plan ▸ search_kb() ▸ compose

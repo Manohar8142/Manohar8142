@@ -1,4 +1,4 @@
-"""manohar.agent: answers `ask:` issues on this profile with GitHub Models.
+"""manohar.agent: answers `ask:` issues on this profile with Groq.
 
 Runs inside GitHub Actions. Reads the issue, plans, answers only from knowledge.md,
 comments a short trace + answer, then refreshes the "Recent questions" block in README.md.
@@ -8,7 +8,8 @@ import json, os, re, urllib.request, datetime, html
 TOKEN = os.environ["GITHUB_TOKEN"]
 REPO = os.environ["GITHUB_REPOSITORY"]
 EVENT = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
-MODEL = os.environ.get("MODEL", "openai/gpt-4.1-mini")
+MODEL = os.environ.get("MODEL", "llama-3.3-70b-versatile")
+GROQ = os.environ.get("GROQ_API_KEY", "")
 issue = EVENT["issue"]
 num = issue["number"]
 question = re.sub(r"^\s*ask\s*:\s*", "", issue["title"], flags=re.I).strip()
@@ -38,9 +39,9 @@ system = (
 body = {"model": MODEL, "temperature": 0.3,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": question}]}
 try:
-    req = urllib.request.Request("https://models.github.ai/inference/chat/completions",
+    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
         data=json.dumps(body).encode(), method="POST",
-        headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"})
+        headers={"Authorization": f"Bearer {GROQ}", "Content-Type": "application/json", "User-Agent": "manohar-agent"})
     with urllib.request.urlopen(req, timeout=60) as r:
         raw = r.read().decode()
     content = json.loads(raw)["choices"][0]["message"]["content"] or ""
@@ -61,7 +62,7 @@ except Exception as e:  # keep the bot polite even if the model is down
 trace = "\n".join(f"▸ plan: {p}" for p in out.get("plan", [])[:4])
 trace += "".join(f"\n▸ tool: search_kb('{t}')" for t in out.get("tools", [])[:4])
 comment = (f"### 🤖 manohar.agent\n\n<details><summary>agent trace</summary>\n\n```text\n{trace}\n▸ compose answer\n```\n</details>\n\n"
-           f"{out.get('answer','')}\n\n<sub>Answered by an AI agent running in GitHub Actions on GitHub Models · "
+           f"{out.get('answer','')}\n\n<sub>Answered by an AI agent running in GitHub Actions on Groq · "
            f"[Ask another](https://github.com/{REPO}/issues/new?title=ask%3A+)</sub>")
 gh("POST", f"/repos/{REPO}/issues/{num}/comments", {"body": comment})
 gh("PATCH", f"/repos/{REPO}/issues/{num}", {"state": "closed", "state_reason": "completed"})
