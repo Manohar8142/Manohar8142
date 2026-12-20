@@ -2,10 +2,10 @@
 
 ### AI/ML Engineer · Multi-Agent Systems · LLM Orchestration · Voice AI
 
-**Pixel Agents demo** · An official demo, not my live activity
+**Pixel Agents · Claude Code** — A recording of agents exploring my public repositories, not live activity.
 
-![Pixel Agents demo: coding agents in a pixel office](https://raw.githubusercontent.com/Manohar8142/Manohar8142/main/pixel-agents-demo.gif)
-<sub>Demo by [Pixel Agents](https://pixel-agents.com/).</sub>
+![Pixel Agents recording: agents moving in an office](https://raw.githubusercontent.com/Manohar8142/Manohar8142/main/pixel-agents-profile.gif)
+[Watch the full recording](pixel-agents-personal.mp4) · [Pixel Agents](https://pixel-agents.com/)
 
 **Explore my projects:** [Voice Booking Agent](https://github.com/Manohar8142/voice-booking-agent) · [A2A MCP Travel Agents](https://github.com/Manohar8142/a2a-mcp-travel-agents) · [Agentic Finance RAG](https://github.com/Manohar8142/agentic-finance-rag)
 
