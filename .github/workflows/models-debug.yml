@@ -1,0 +1,14 @@
+name: models-debug
+on: workflow_dispatch
+permissions:
+  models: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -i https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"say hi"}]}' | head -c 1500
+          echo; echo ----
+          curl -sS -i https://models.github.ai/catalog/models -H "Authorization: Bearer $T" | head -c 600
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
