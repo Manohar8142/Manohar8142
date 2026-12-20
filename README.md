@@ -2,6 +2,14 @@
 
 ### AI/ML Engineer · Multi-Agent Systems · LLM Orchestration · Voice AI
 
+**Pixel Agents demo** · An official demo, not my live activity
+
+![Pixel Agents demo: coding agents in a pixel office](https://raw.githubusercontent.com/Manohar8142/Manohar8142/main/pixel-agents-demo.gif)
+<sub>Demo by [Pixel Agents](https://pixel-agents.com/).</sub>
+
+**Explore my projects:** [Voice Booking Agent](https://github.com/Manohar8142/voice-booking-agent) · [A2A MCP Travel Agents](https://github.com/Manohar8142/a2a-mcp-travel-agents) · [Agentic Finance RAG](https://github.com/Manohar8142/agentic-finance-rag)
+
+
 I design and ship production agentic AI systems. For 2+ years I've worked across travel, fintech and healthcare: multi-agent platforms on **Google ADK, LangChain and LangGraph**, agent-to-agent collaboration over the **A2A protocol**, tool integration through **MCP servers**, real-time **voice agents with ElevenLabs and Twilio**, and **Agentic RAG** pipelines that turn financial documents into answers and charts.
 
 - 🧭 **Now:** AI/ML Engineer (Multi-Agent & Voice AI) at Mondee Inc. (now Tabhi), building an end-to-end AI travel assistant for search, booking, changes and the full trip lifecycle
