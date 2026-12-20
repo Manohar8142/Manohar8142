@@ -40,7 +40,7 @@ visitor ──issue──▶ GitHub Actions ──▶ manohar.agent ──▶ pl
 <!--ASK:START-->
 | # | Question | manohar.agent says |
 |---|---|---|
-| – | Be the first to ask | I'm listening |
+| [#10](https://github.com/Manohar8142/Manohar8142/issues/10) | What has Manohar built with voice AI? | Built voice‑booking‑agent, jarvis‑pa, Tabhi voice agents, and a multilingual clinic receptionist. |
 <!--ASK:END-->
 
 ## 🧠 Agent log
