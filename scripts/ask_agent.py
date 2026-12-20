@@ -8,7 +8,7 @@ import json, os, re, urllib.request, datetime, html
 TOKEN = os.environ["GITHUB_TOKEN"]
 REPO = os.environ["GITHUB_REPOSITORY"]
 EVENT = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
-MODEL = os.environ.get("MODEL", "llama-3.3-70b-versatile")
+MODEL = os.environ.get("MODEL", "openai/gpt-oss-120b")
 GROQ = os.environ.get("GROQ_API_KEY", "")
 issue = EVENT["issue"]
 num = issue["number"]

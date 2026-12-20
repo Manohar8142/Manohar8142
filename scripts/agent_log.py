@@ -3,7 +3,7 @@ import json, os, re, urllib.request, datetime
 
 TOKEN = os.environ["GITHUB_TOKEN"]
 USER = os.environ.get("GH_USER", "Manohar8142")
-MODEL = os.environ.get("MODEL", "llama-3.3-70b-versatile")
+MODEL = os.environ.get("MODEL", "openai/gpt-oss-120b")
 GROQ = os.environ.get("GROQ_API_KEY", "")
 
 def get(url):
